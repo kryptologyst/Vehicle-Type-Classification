@@ -1,0 +1,32 @@
+model:
+  model_name: "google/vit-base-patch16-224"
+  num_classes: 5
+  dropout_rate: 0.1
+  freeze_backbone: false
+
+training:
+  batch_size: 16
+  learning_rate: 2e-5
+  num_epochs: 10
+  warmup_steps: 500
+  weight_decay: 0.01
+  early_stopping_patience: 3
+
+data:
+  image_size: [224, 224]
+  max_samples_per_class: 20
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+
+app:
+  host: "localhost"
+  port: 8501
+  debug: false
+  title: "Vehicle Type Classification"
+  description: "Classify vehicle types using state-of-the-art vision transformers"
+
+# Paths
+data_dir: "data"
+models_dir: "models"
+logs_dir: "logs"
